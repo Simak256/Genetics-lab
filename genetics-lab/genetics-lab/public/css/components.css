@@ -1,0 +1,210 @@
+/* COMPONENTS: buttons, cards, information panels, badges, base legend,
+   four-base bar, 3D viewer frame. Each component is one class with optional
+   --modifiers, so they can be mixed freely on any page. */
+
+/* ---------- Four-base bar (signature motif) ---------- */
+
+.base-bar {
+  display: block;
+  width: 72px;
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg,
+    var(--base-a) 0 25%, var(--base-c) 25% 50%, var(--base-g) 50% 75%, var(--base-t) 75% 100%);
+}
+
+/* ---------- Buttons ---------- */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0.7em 1.5em;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-pill);
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.button--primary {
+  background: var(--text);
+  color: var(--ink-900);
+}
+.button--primary:hover { background: #ffffff; color: var(--ink-900); }
+
+.button--secondary {
+  background: transparent;
+  border-color: var(--line-strong);
+  color: var(--text);
+}
+.button--secondary:hover { border-color: var(--text); color: var(--text); }
+
+.button--ghost {
+  background: transparent;
+  color: var(--link);
+}
+.button--ghost:hover { background: var(--ink-700); color: var(--text); }
+
+.button--small { min-height: 36px; padding: 0.45em 1em; font-size: var(--fs-small); }
+.button--large { min-height: 52px; padding: 0.85em 1.9em; font-size: 1.05rem; }
+
+.button[disabled],
+.button[aria-disabled='true'] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ---------- Cards ---------- */
+
+.card {
+  display: block;
+  padding: var(--space-5);
+  background: var(--ink-700);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  color: var(--text);
+}
+.card__title { margin-bottom: var(--space-2); }
+.card__text { margin: 0; color: var(--text-muted); font-size: 0.975rem; }
+
+a.card { text-decoration: none; transition: border-color var(--transition), background var(--transition); }
+a.card:hover { border-color: var(--line-strong); background: var(--ink-600); color: var(--text); }
+
+/* ---------- Information panels ---------- */
+
+.panel {
+  --panel-color: var(--base-c);
+  padding: var(--space-4) var(--space-5);
+  background: var(--ink-700);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--panel-color);
+  border-radius: var(--radius-sm) var(--radius-md) var(--radius-md) var(--radius-sm);
+}
+.panel__title {
+  margin: 0 0 var(--space-1);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.panel > :last-child { margin-bottom: 0; }
+.panel p { color: var(--text-muted); font-size: 0.975rem; }
+
+.panel--info { --panel-color: var(--info); }
+.panel--success { --panel-color: var(--success); }
+.panel--warning { --panel-color: var(--warning); }
+.panel--danger { --panel-color: var(--danger); }
+
+/* ---------- Badges ---------- */
+
+.badge {
+  display: inline-block;
+  padding: 0.15em 0.7em;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.badge--ready { color: var(--base-a); border-color: var(--base-a); }
+.badge--soon { color: var(--text-muted); border-color: var(--line-strong); }
+
+/* ---------- Base legend (colour key for the four bases) ---------- */
+
+.base-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+}
+.base-legend__item { display: inline-flex; align-items: center; gap: var(--space-2); }
+.base-legend__dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--dot, var(--text));
+}
+.base-legend__item--a { --dot: var(--base-a); }
+.base-legend__item--c { --dot: var(--base-c); }
+.base-legend__item--g { --dot: var(--base-g); }
+.base-legend__item--t { --dot: var(--base-t); }
+
+/* ---------- Colour swatches (design-system page) ---------- */
+
+.swatch {
+  display: flex;
+  flex-direction: column;
+  min-height: 112px;
+  justify-content: flex-end;
+  padding: var(--space-3);
+  background: var(--swatch);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  color: var(--swatch-text, var(--text));
+  font-size: var(--fs-small);
+}
+.swatch strong { font-weight: 600; }
+.swatch code { background: rgba(0, 0, 0, 0.25); color: inherit; border-color: transparent; align-self: flex-start; }
+
+/* ---------- 3D viewer frame (see js/three/viewer.js) ---------- */
+
+.viewer {
+  position: relative;
+  width: 100%;
+  height: min(62vh, 560px);
+  min-height: 300px;
+  overflow: hidden;
+  background: var(--ink-900);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  touch-action: none; /* touch drag rotates the model instead of scrolling the page */
+}
+.viewer canvas { display: block; width: 100%; height: 100%; }
+
+.viewer__reset { position: absolute; top: var(--space-3); right: var(--space-3); }
+
+.viewer__hint {
+  position: absolute;
+  left: var(--space-3);
+  right: var(--space-3);
+  bottom: var(--space-3);
+  margin: 0;
+  max-width: none;
+  font-size: 0.78rem;
+  color: var(--text-faint);
+  text-align: center;
+  pointer-events: none;
+}
+
+.viewer__message {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-5);
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.status-panel {
+  margin-top: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  background: var(--ink-700);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  color: var(--text-muted);
+  max-width: none;
+}
