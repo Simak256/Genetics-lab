@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Начало – GENETICS LAB</title>
+  <meta name="description" content="Интерактивна виртуална лаборатория по генетика: ДНК, мутации, наследствени заболявания, диагностика и 3D биопринтиране.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+</head>
+<body data-page="home">
+  <noscript>
+    <p style="padding:16px;margin:0;background:#ffd166;color:#000">
+      Този сайт се нуждае от JavaScript. Моля, включете го в настройките на браузъра.
+    </p>
+  </noscript>
+
+  <main id="main">
+    <section class="container hero">
+      <span class="hero__kicker">Биоинженери и ИТ специалисти</span>
+      <h1>GENETICS LAB – медицината на бъдещето</h1>
+      <p class="lead">
+        Биоинженерството и информационните технологии работят заедно, за да разчитат
+        генетичния код, да откриват наследствени заболявания и да изграждат тъкани в
+        лабораторията. Тук можеш да изследваш всичко това в интерактивна виртуална лаборатория.
+      </p>
+    </section>
+
+    <section class="container section" aria-labelledby="topics-heading">
+      <h2 id="topics-heading">Какво можеш да изследваш</h2>
+      <div class="card-grid" id="topic-cards"></div>
+    </section>
+  </main>
+
+  <script type="module" src="js/core/layout.js"></script>
+  <script type="module" src="js/pages/home.js"></script>
+</body>
+</html>

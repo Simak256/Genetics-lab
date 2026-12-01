@@ -1,0 +1,11 @@
+{
+  "name": "genetics-lab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Образователен сайт: Генетична лаборатория – медицината на бъдещето",
+  "scripts": {
+    "start": "npx --yes serve public -l 5173",
+    "check": "node tools/check-site.mjs"
+  }
+}

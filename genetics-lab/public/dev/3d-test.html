@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Проверка на 3D основата – GENETICS LAB</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/base.css">
+
+  <!-- Three.js is loaded from a CDN through an import map, so no install or bundler is needed. -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body data-page="">
+  <main id="main">
+    <div class="container page-intro">
+      <h1>Проверка на 3D основата</h1>
+      <p class="lead">
+        Техническа страница за разработчика. Тя потвърждава, че Three.js се зарежда и че
+        завъртането, мащабирането и нулирането на изгледа работят. Страницата не е част от
+        менюто на сайта.
+      </p>
+      <div id="test-viewer"></div>
+      <p class="status-panel" id="status">Зареждане...</p>
+    </div>
+  </main>
+
+  <script type="module" src="../js/dev/3d-test.js"></script>
+</body>
+</html>
