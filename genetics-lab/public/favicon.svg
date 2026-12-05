@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="GENETICS LAB">
+  <rect width="64" height="64" rx="14" fill="#0a1220"/>
+  <path d="M20 8c0 14 24 14 24 28S20 50 20 56" fill="none" stroke="#3fd0c9" stroke-width="4" stroke-linecap="round"/>
+  <path d="M44 8c0 14-24 14-24 28s24 14 24 20" fill="none" stroke="#6aa8ff" stroke-width="4" stroke-linecap="round"/>
+  <path d="M26 17h12M23 28h18M23 44h18" stroke="#e8eefb" stroke-width="3" stroke-linecap="round"/>
+</svg>
