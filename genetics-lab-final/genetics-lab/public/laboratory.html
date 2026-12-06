@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Интерактивна лаборатория – GENETICS LAB</title>
+  <meta name="description" content="Виртуална лаборатория по генетика: изследовател на ДНК, симулатор на мутации, хромозоми, кариотип, 3D биопринтиране и тест.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/main.css">
+
+  <!-- Three.js is loaded from a CDN through an import map, so no install or bundler is needed. -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body data-page="lab">
+  <noscript>
+    <p style="padding:16px;margin:0;background:#ffd23f;color:#070e1a">
+      Този сайт се нуждае от JavaScript. Моля, включете го в настройките на браузъра.
+    </p>
+  </noscript>
+
+  <main id="main">
+
+    <header class="page-hero">
+      <div class="container">
+        <h1>Интерактивна лаборатория</h1>
+        <p class="lead">
+          Тук експериментираш сам. В лабораторията има шест инструмента: три 3D модела, два
+          симулатора и тест. Избери раздел и започни. Инструментите се зареждат при първото
+          отваряне.
+        </p>
+      </div>
+    </header>
+
+    <div class="container lab">
+
+      <div class="lab__tabs" id="lab-tabs" role="tablist" aria-label="Инструменти в лабораторията">
+        <button class="lab__tab" role="tab" type="button" id="tab-dna" data-tab="dna" aria-controls="panel-dna">ДНК</button>
+        <button class="lab__tab" role="tab" type="button" id="tab-mutations" data-tab="mutations" aria-controls="panel-mutations">Мутации</button>
+        <button class="lab__tab" role="tab" type="button" id="tab-chromosome" data-tab="chromosome" aria-controls="panel-chromosome">Хромозома</button>
+        <button class="lab__tab" role="tab" type="button" id="tab-karyotype" data-tab="karyotype" aria-controls="panel-karyotype">Кариотип</button>
+        <button class="lab__tab" role="tab" type="button" id="tab-bioprinting" data-tab="bioprinting" aria-controls="panel-bioprinting">Биопринтиране</button>
+        <button class="lab__tab" role="tab" type="button" id="tab-quiz" data-tab="quiz" aria-controls="panel-quiz">Тест</button>
+      </div>
+
+      <section class="lab__panel" role="tabpanel" id="panel-dna" aria-labelledby="tab-dna" tabindex="0" hidden>
+        <div class="lab__intro">
+          <h2>Изследовател на ДНК</h2>
+          <p>Завърти двойната спирала и избери част от нея: база, захар, фосфат или водородна връзка. Включи и изключи слоевете, за да видиш по-ясно как е устроена молекулата.</p>
+          <p class="text-small"><a href="dna-and-genes.html">Научи повече: ДНК и гени</a></p>
+        </div>
+        <div id="lab-dna" data-tool="dna"></div>
+      </section>
+
+      <section class="lab__panel" role="tabpanel" id="panel-mutations" aria-labelledby="tab-mutations" tabindex="0" hidden>
+        <div class="lab__intro">
+          <h2>Симулатор на мутации</h2>
+          <p>Замени, вмъкни или изтрий база в кратък ген и виж какво се случва с кодоните и с аминокиселините. Опитай готовите примери или направи своя мутация.</p>
+          <p class="text-small"><a href="mutations.html">Научи повече: Генетични мутации</a></p>
+        </div>
+        <div id="lab-mutations" data-tool="mutations"></div>
+      </section>
+
+      <section class="lab__panel" role="tabpanel" id="panel-chromosome" aria-labelledby="tab-chromosome" tabindex="0" hidden>
+        <div class="lab__intro">
+          <h2>Изследовател на хромозоми</h2>
+          <p>Разгледай 3D модел на хромозома: хроматиди, центромер, рамена, теломери, ген и ивици. Можеш да видиш и хромозома преди удвояването.</p>
+          <p class="text-small"><a href="mutations.html#chromosomal">Научи повече: Хромозомни мутации</a></p>
+        </div>
+        <div id="lab-chromosome" data-tool="chromosome"></div>
+      </section>
+
+      <section class="lab__panel" role="tabpanel" id="panel-karyotype" aria-labelledby="tab-karyotype" tabindex="0" hidden>
+        <div class="lab__intro">
+          <h2>Изследовател на кариотип</h2>
+          <p>Сравни типичен женски и мъжки кариотип с примери за промени в броя на хромозомите, като трисомия 21. Кликни върху хромозома, за да я разгледаш.</p>
+          <p class="text-small"><a href="diagnostics.html#methods">Научи повече: Методи за генетична диагностика</a></p>
+        </div>
+        <div id="lab-karyotype" data-tool="karyotype"></div>
+      </section>
+
+      <section class="lab__panel" role="tabpanel" id="panel-bioprinting" aria-labelledby="tab-bioprinting" tabindex="0" hidden>
+        <div class="lab__intro">
+          <h2>Симулатор на 3D биопринтиране</h2>
+          <p>Наблюдавай как биопринтерът изгражда структура слой по слой. Избери форма, брой слоеве и диаметър на дюзата.</p>
+          <p class="text-small"><a href="bioprinting.html">Научи повече: 3D биопринтиране</a></p>
+        </div>
+        <div id="lab-bioprinting" data-tool="bioprinting"></div>
+      </section>
+
+      <section class="lab__panel" role="tabpanel" id="panel-quiz" aria-labelledby="tab-quiz" tabindex="0" hidden>
+        <div class="lab__intro">
+          <h2>Тест по генетика</h2>
+          <p>Провери знанията си. След всеки отговор ще прочетеш обяснение и ще видиш къде да научиш повече.</p>
+        </div>
+        <div id="lab-quiz" data-tool="quiz"></div>
+      </section>
+
+      <div class="lab__note">
+        <div class="panel panel--warning">
+          <h2 class="panel__title">Само за учебни цели</h2>
+          <p>
+            Моделите и симулаторите са опростени и помагат да се разберат принципите. Те не могат да
+            се използват за диагноза или за оценка на личен здравен риск. При въпроси за здравето се
+            обърнете към лекар или генетик.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script type="module" src="js/core/layout.js"></script>
+  <script type="module" src="js/pages/laboratory.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+/* DESIGN TOKENS – the single source of truth for colours, type, spacing.
+   Change a value here and the whole site follows.
+
+   Colour idea: the four DNA bases use the colour convention of DNA sequencing
+   chromatograms (adenine green, cytosine blue, guanine yellow, thymine red).
+   These four colours are the ONLY chromatic colours on the site, so the
+   palette itself teaches the content. */
+
+:root {
+  color-scheme: dark;
+
+  /* Surfaces: deep ink blue, from page background to raised panels */
+  --ink-900: #070e1a;
+  --ink-800: #0b1627;
+  --ink-700: #111f36;
+  --ink-600: #1a2b49;
+  --line: #243756;
+  --line-strong: #36507c;
+
+  /* Text */
+  --text: #eaf1ff;
+  --text-muted: #a9b8d4;
+  --text-faint: #7f90b0;
+  --link: #8fb8ff;
+
+  /* The four bases (chromatogram convention) */
+  --base-a: #4ade80; /* аденин  */
+  --base-c: #4d9fff; /* цитозин */
+  --base-g: #ffd23f; /* гуанин  */
+  --base-t: #ff5d5d; /* тимин   */
+
+  /* Semantic colours reuse the bases on purpose */
+  --info: var(--base-c);
+  --success: var(--base-a);
+  --warning: var(--base-g);
+  --danger: var(--base-t);
+  --focus: var(--base-g);
+
+  /* Typography */
+  --font-display: 'Unbounded', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Golos Text', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
+
+  --fs-display: clamp(2.1rem, 7.2vw, 5rem);
+  --fs-h1: clamp(1.7rem, 4.2vw, 2.7rem);
+  --fs-h2: clamp(1.35rem, 2.8vw, 2rem);
+  --fs-h3: 1.125rem;
+  --fs-body: 1.0625rem;
+  --fs-lead: clamp(1.08rem, 1.5vw, 1.25rem);
+  --fs-small: 0.875rem;
+
+  /* Spacing scale (4px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 72px;
+  --section-space: clamp(56px, 9vw, 104px);
+
+  /* Radii: a hierarchy, not one value for everything */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-pill: 999px;
+
+  /* Layout */
+  --container: 1180px;
+  --container-narrow: 760px;
+  --gutter: 20px;
+  --header-height: 68px;
+
+  --transition: 0.15s ease;
+}

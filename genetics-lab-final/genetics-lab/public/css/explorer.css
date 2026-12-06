@@ -1,0 +1,203 @@
+/* EXPLORER: the interactive 3D DNA component (js/dna/dna-explorer.js). */
+
+.explorer {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(280px, 1fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+
+.explorer__stage { min-width: 0; }
+
+.explorer .viewer { height: clamp(380px, 62vh, 620px); }
+
+/* ---------- Labels and tooltip over the 3D scene ---------- */
+
+.explorer__labels {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.explorer__label {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 2px 8px;
+  background: rgba(7, 14, 26, 0.8);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  white-space: nowrap;
+  transition: opacity var(--transition);
+}
+.explorer__label.is-back { opacity: 0.35; }
+
+.explorer__selected {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  max-width: calc(100% - 190px);
+  padding: 4px 10px;
+  background: rgba(7, 14, 26, 0.88);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.explorer__tooltip {
+  position: absolute;
+  z-index: 5;
+  padding: 4px 10px;
+  background: var(--ink-900);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-small);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* ---------- Toolbar ---------- */
+
+.explorer__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.explorer__layers {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+.explorer__layers-title { font-size: var(--fs-small); color: var(--text-muted); }
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 36px;
+  padding: 4px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-small);
+  cursor: pointer;
+  user-select: none;
+}
+.toggle:hover { border-color: var(--text-muted); }
+.toggle:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
+.toggle input { width: 16px; height: 16px; margin: 0; accent-color: var(--base-c); }
+
+/* ---------- Sequence strip ---------- */
+
+.explorer__sequence { margin-top: var(--space-5); }
+.explorer__sequence-title { margin: 0 0 var(--space-1); font-weight: 600; }
+.explorer__sequence-hint { margin: 0 0 var(--space-3); font-size: var(--fs-small); color: var(--text-muted); max-width: 64ch; }
+
+.explorer__sequence-scroll {
+  display: grid;
+  gap: var(--space-3);
+  padding-bottom: var(--space-2);
+  overflow-x: auto;
+}
+.seq-row__title { display: block; margin-bottom: var(--space-1); font-size: 0.8rem; color: var(--text-muted); }
+.seq-row__letters { display: flex; gap: 3px; }
+
+.seq-letter {
+  flex: none;
+  width: 28px;
+  height: 34px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: var(--radius-sm);
+  background: var(--b, var(--text));
+  color: #07121f;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+.seq-letter:hover { border-color: var(--text); }
+.seq-letter[aria-pressed='true'] { border-color: var(--text); box-shadow: 0 0 0 2px var(--ink-800), 0 0 0 4px var(--text); }
+
+/* ---------- Sidebar ---------- */
+
+.explorer__sidebar { display: grid; gap: var(--space-5); min-width: 0; }
+
+.explorer__heading { margin-bottom: var(--space-3); font-size: 1.05rem; }
+.explorer__group + .explorer__group { margin-top: var(--space-4); }
+.explorer__group-title { margin: 0 0 var(--space-2); font-size: var(--fs-small); color: var(--text-muted); }
+
+.chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 40px;
+  padding: 6px 14px;
+  background: transparent;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-small);
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition);
+}
+.chip:hover { border-color: var(--text-muted); }
+.chip[aria-pressed='true'] { background: var(--ink-600); border-color: var(--text); font-weight: 600; }
+.chip__dot { flex: none; width: 12px; height: 12px; border-radius: 50%; }
+
+/* ---------- Information panel ---------- */
+
+.explorer__info { min-height: 220px; }
+.explorer__info-title { margin-bottom: var(--space-2); font-size: 1.2rem; }
+.explorer__summary { color: var(--text); }
+.explorer__empty { color: var(--text-muted); }
+.explorer__role,
+.explorer__note { margin-top: var(--space-3); }
+.explorer__note { font-size: var(--fs-small); color: var(--text); font-weight: 600; }
+.explorer__info .button { margin-top: var(--space-3); }
+
+.facts { margin: var(--space-3) 0 0; }
+.facts__row {
+  display: grid;
+  grid-template-columns: minmax(0, 9em) minmax(0, 1fr);
+  gap: var(--space-3);
+  padding-block: var(--space-2);
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-small);
+}
+.facts__term { color: var(--text-muted); }
+.facts__value { margin: 0; }
+
+/* ---------- Tablets and phones ----------
+   Keep this block at the END of the file: it must come after the base rules
+   (for example .explorer__sidebar { display: grid }) to override them.
+
+   Everything becomes one column. The two wrappers disappear (display: contents)
+   so their children can be re-ordered:
+   model → toolbar → parts → information → sequence.
+   The explanation then appears right under the list of parts. */
+
+@media (max-width: 960px) {
+  .explorer { grid-template-columns: minmax(0, 1fr); }
+  .explorer__stage,
+  .explorer__sidebar { display: contents; }
+  .explorer__viewer { order: 1; }
+  .explorer__toolbar { order: 2; margin-top: 0; }
+  .explorer__parts { order: 3; }
+  .explorer__info { order: 4; }
+  .explorer__sequence { order: 5; margin-top: 0; }
+}
+
+@media (max-width: 640px) {
+  .explorer .viewer { height: clamp(320px, 52vh, 620px); }
+}

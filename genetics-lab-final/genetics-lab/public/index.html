@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GENETICS LAB – Медицината на бъдещето</title>
+  <meta name="description" content="Интерактивна виртуална лаборатория по генетика: ДНК, мутации, наследствени заболявания, диагностика и 3D биопринтиране.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body data-page="home">
+  <noscript>
+    <p style="padding:16px;margin:0;background:#ffd23f;color:#070e1a">
+      Този сайт се нуждае от JavaScript. Моля, включете го в настройките на браузъра.
+    </p>
+  </noscript>
+
+  <main id="main">
+
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__grid">
+        <div>
+          <h1 class="hero__title" id="hero-title">
+            <span class="hero__wordmark">GENETICS LAB</span>
+            <span class="hero__subtitle">Медицината на бъдещето</span>
+          </h1>
+          <span class="base-bar hero__bar" aria-hidden="true"></span>
+          <p class="lead hero__lead">
+            Как се разчита генетичният код? Как се откриват наследствени заболявания? Може ли
+            да се изградят тъкани в лаборатория? Влез във виртуалната лаборатория, завърти
+            3D модели, променяй ДНК последователности и разбери как биоинженерите и ИТ
+            специалистите променят медицината.
+          </p>
+          <div class="cluster">
+            <a class="button button--primary button--large" href="dna-and-genes.html">Изследвай ДНК</a>
+            <a class="button button--secondary button--large" href="laboratory.html">Към лабораторията</a>
+          </div>
+        </div>
+
+        <figure class="hero__visual">
+          <div class="hero__canvas-wrap">
+            <canvas class="hero__canvas" id="hero-helix" aria-hidden="true"></canvas>
+          </div>
+          <figcaption class="hero__caption">
+            <p>
+              Илюстрация на двойната спирала на ДНК. Аденин се свързва с тимин, а гуанин с
+              цитозин.
+            </p>
+            <ul class="base-legend">
+              <li class="base-legend__item base-legend__item--a"><span class="base-legend__dot"></span>А – аденин</li>
+              <li class="base-legend__item base-legend__item--t"><span class="base-legend__dot"></span>Т – тимин</li>
+              <li class="base-legend__item base-legend__item--g"><span class="base-legend__dot"></span>Г – гуанин</li>
+              <li class="base-legend__item base-legend__item--c"><span class="base-legend__dot"></span>Ц – цитозин</li>
+            </ul>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Three fields, one goal -->
+    <section class="section" aria-labelledby="areas-title">
+      <div class="container">
+        <div class="section__header">
+          <h2 id="areas-title">Три области, една цел</h2>
+          <p class="lead">
+            Съвременната генетика не се развива в една наука. Решенията идват от
+            пресечната точка на биоинженерството, информационните технологии и медицината.
+          </p>
+        </div>
+
+        <div class="overlap">
+          <figure class="overlap__figure">
+            <svg class="overlap__svg" viewBox="0 0 460 420" role="img"
+                 aria-label="Диаграма с три припокриващи се кръга: биоинженерство, информационни технологии и медицина. В общата им част е медицината на бъдещето.">
+              <circle class="overlap__circle" cx="170" cy="160" r="125" fill="#4ade80" fill-opacity="0.32" stroke="#4ade80" stroke-width="1.5"/>
+              <circle class="overlap__circle" cx="290" cy="160" r="125" fill="#4d9fff" fill-opacity="0.32" stroke="#4d9fff" stroke-width="1.5"/>
+              <circle class="overlap__circle" cx="230" cy="264" r="125" fill="#ff5d5d" fill-opacity="0.32" stroke="#ff5d5d" stroke-width="1.5"/>
+              <text class="overlap__label" x="112" y="128" text-anchor="middle">Био-</text>
+              <text class="overlap__label" x="112" y="148" text-anchor="middle">инженерство</text>
+              <text class="overlap__label" x="348" y="122" text-anchor="middle">Информационни</text>
+              <text class="overlap__label" x="348" y="142" text-anchor="middle">технологии</text>
+              <text class="overlap__label" x="230" y="344" text-anchor="middle">Медицина</text>
+              <text class="overlap__label overlap__label--center" x="230" y="188" text-anchor="middle">Медицината</text>
+              <text class="overlap__label overlap__label--center" x="230" y="205" text-anchor="middle">на бъдещето</text>
+            </svg>
+          </figure>
+
+          <dl class="areas">
+            <div class="areas__item areas__item--a">
+              <span class="areas__dot" aria-hidden="true"></span>
+              <div>
+                <dt class="areas__term">Биоинженерство</dt>
+                <dd class="areas__text">Прилага инженерни методи към живите системи: от отделни клетки и тъкани до устройства за лабораторна диагностика.</dd>
+              </div>
+            </div>
+            <div class="areas__item areas__item--c">
+              <span class="areas__dot" aria-hidden="true"></span>
+              <div>
+                <dt class="areas__term">Информационни технологии</dt>
+                <dd class="areas__text">Съхраняват и анализират огромните обеми данни, които се получават например при секвениране на ДНК, и създават компютърни модели на биологични процеси.</dd>
+              </div>
+            </div>
+            <div class="areas__item areas__item--t">
+              <span class="areas__dot" aria-hidden="true"></span>
+              <div>
+                <dt class="areas__term">Медицина</dt>
+                <dd class="areas__text">Превръща откритията в практика: по-точна диагностика, по-прецизно лечение и нови начини за възстановяване на тъкани.</dd>
+              </div>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- Topic index -->
+    <section class="section" aria-labelledby="topics-title">
+      <div class="container">
+        <div class="section__header">
+          <h2 id="topics-title">Какво можеш да изследваш</h2>
+          <p class="lead">
+            Тук са представени различните раздели, които са включени в уебсайта.
+          </p>
+        </div>
+        <ul class="index-list" id="topic-index"></ul>
+      </div>
+    </section>
+
+    <!-- Virtual laboratory -->
+    <section class="section" aria-labelledby="lab-title">
+      <div class="container">
+        <div class="section__header">
+          <h2 id="lab-title">Виртуалната лаборатория</h2>
+          <p class="lead">
+            Вместо да гледаш статични картинки, тук експериментираш сам. Лабораторията
+            събира на едно място шест инструмента.
+          </p>
+        </div>
+
+        <ul class="grid grid--3 tools">
+          <li>
+            <div class="card">
+              <h3 class="card__title">Изследовател на ДНК</h3>
+              <p class="card__text">Завърти двойната спирала и разгледай нуклеотидите и базите.</p>
+            </div>
+          </li>
+          <li>
+            <div class="card">
+              <h3 class="card__title">Симулатор на мутации</h3>
+              <p class="card__text">Замени, добави или премахни нуклеотид и виж какво се променя.</p>
+            </div>
+          </li>
+          <li>
+            <div class="card">
+              <h3 class="card__title">Изследовател на хромозоми</h3>
+              <p class="card__text">Разгледай как е устроена хромозомата и къде се намират гените.</p>
+            </div>
+          </li>
+          <li>
+            <div class="card">
+              <h3 class="card__title">Изследовател на кариотип</h3>
+              <p class="card__text">Сравни типичен човешки кариотип с пример за трисомия 21.</p>
+            </div>
+          </li>
+          <li>
+            <div class="card">
+              <h3 class="card__title">Симулатор на 3D биопринтиране</h3>
+              <p class="card__text">Наблюдавай как се изгражда структура слой по слой.</p>
+            </div>
+          </li>
+          <li>
+            <div class="card">
+              <h3 class="card__title">Тест по генетика</h3>
+              <p class="card__text">Провери знанията си и прочети обяснение към всеки отговор.</p>
+            </div>
+          </li>
+        </ul>
+
+        <div class="lab-cta">
+          <a class="button button--secondary" href="laboratory.html">Към лабораторията</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing note -->
+    <section class="section--tight" aria-label="Важно">
+      <div class="container closing">
+        <div class="panel panel--warning">
+          <h2 class="panel__title">Само за учебни цели</h2>
+          <p>
+            Информацията в сайта е образователна и не е личен медицински съвет. При въпроси
+            за здравето се обърнете към лекар или генетик.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script type="module" src="js/core/layout.js"></script>
+  <script type="module" src="js/pages/home.js"></script>
+</body>
+</html>

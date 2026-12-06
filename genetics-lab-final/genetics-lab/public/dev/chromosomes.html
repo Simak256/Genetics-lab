@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Преглед на хромозомите – GENETICS LAB</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/main.css">
+
+  <!-- Three.js is loaded from a CDN through an import map, so no install or bundler is needed. -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body data-page="">
+  <main id="main">
+    <div class="container section--tight">
+      <h1>Преглед на хромозомите</h1>
+      <p class="lead">
+        Техническа страница за разработчика. Тя показва двата компонента за хромозоми (3D изследовател
+        на хромозома и кариотип), които се ползват в интерактивната лаборатория. Страницата не е част
+        от менюто на сайта.
+      </p>
+    </div>
+
+    <section class="container section--tight" aria-labelledby="dev-chromo">
+      <h2 id="dev-chromo">3D изследовател на хромозома</h2>
+      <div id="chromosome-explorer"></div>
+    </section>
+
+    <section class="container section--tight" aria-labelledby="dev-karyo">
+      <h2 id="dev-karyo">Кариотип</h2>
+      <div id="karyotype-explorer"></div>
+    </section>
+  </main>
+
+  <script type="module" src="../js/core/layout.js"></script>
+  <script type="module" src="../js/dev/chromosomes-preview.js"></script>
+</body>
+</html>

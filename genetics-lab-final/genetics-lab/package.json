@@ -1,0 +1,14 @@
+{
+  "name": "genetics-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Образователен сайт: Генетична лаборатория – медицината на бъдещето",
+  "scripts": {
+    "start": "npx --yes serve public -l 5173",
+    "check": "node tools/check-site.mjs",
+    "test": "node tools/test-dna-geometry.mjs && node tools/test-genetic-code.mjs && node tools/test-punnett.mjs && node tools/test-diagnostics.mjs && node tools/test-bioprinting.mjs && node tools/test-chromosomes.mjs && node tools/test-quiz.mjs",
+    "check:links": "node tools/check-links.mjs",
+    "verify": "npm test && npm run check && npm run check:links"
+  }
+}
