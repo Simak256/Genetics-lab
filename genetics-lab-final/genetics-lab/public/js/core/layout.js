@@ -34,7 +34,6 @@ function loadFonts() {
 
 function buildHeader(currentId) {
   const brand = el('a', { class: 'brand', href: ROOT + 'index.html' }, [
-    el('img', { class: 'brand__logo', src: ROOT + 'favicon.svg', alt: '', width: '36', height: '36' }),
     el('span', { class: 'brand__text' }, [
       el('span', { class: 'brand__name', text: SITE.brand }),
       el('span', { class: 'brand__tagline', text: SITE.tagline }),
